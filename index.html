@@ -6,7 +6,8 @@
 <title>Tic Tac Toe³</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❌</text></svg>">
 
-<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
 
@@ -42,216 +43,93 @@
     --gradient-btn: var(--nyt-black);
   }
 
-  /* DARK THEME OVERRIDES */
+  /* DARK THEME */
   body.dark-theme {
-    --bg-color: #121212;
-    --board-bg: #1e1e1e;
-    --nyt-black: #e0e0e0;
-    --highlight-blue: #2a4b70;
-    --legal-move-gold: #4a4a4a; 
-    --dimmed-cell: #252525;
-    --line-thin: #333;
-    --line-med: #555;
-    --line-thick: #e0e0e0;
-    --text-subtle: #aaa;
-    --btn-hover: #333;
-
-    --chat-bg-x: #4a2b2b; 
-    --chat-bg-o: #2b3a4a; 
-    --chat-text: #e0e0e0;
+    --bg-color: #121212; --board-bg: #1e1e1e; --nyt-black: #e0e0e0;
+    --highlight-blue: #2a4b70; --legal-move-gold: #4a4a4a; --dimmed-cell: #252525;
+    --line-thin: #333; --line-med: #555; --line-thick: #e0e0e0; --text-subtle: #aaa; --btn-hover: #333;
+    --chat-bg-x: #4a2b2b; --chat-bg-o: #2b3a4a; --chat-text: #e0e0e0;
   }
 
   /* STRANGER THINGS THEME */
   body.stranger-theme {
-    --bg-color: #080000;
-    --board-bg: #000000;
-    --nyt-black: #ff1e1e; 
-    --highlight-blue: #222; 
-    --legal-move-gold: #450a0a; 
-    --dimmed-cell: #110000;
-    --line-thin: #550000;
-    --line-med: #aa0000;
-    --line-thick: #ff0000;
-    --text-subtle: #990000;
-    --btn-hover: #1a0000;
-    
-    --glow-text: 0 0 8px rgba(255, 30, 30, 0.6);
-    --glow-box: 0 0 15px rgba(255, 0, 0, 0.4);
-
-    --chat-bg-x: #400000; 
-    --chat-bg-o: #222; 
-    --chat-text: #ff1e1e;
+    --bg-color: #080000; --board-bg: #000000; --nyt-black: #ff1e1e; 
+    --highlight-blue: #222; --legal-move-gold: #450a0a; --dimmed-cell: #110000;
+    --line-thin: #550000; --line-med: #aa0000; --line-thick: #ff0000; --text-subtle: #990000; --btn-hover: #1a0000;
+    --glow-text: 0 0 8px rgba(255, 30, 30, 0.6); --glow-box: 0 0 15px rgba(255, 0, 0, 0.4);
+    --chat-bg-x: #400000; --chat-bg-o: #222; --chat-text: #ff1e1e;
   }
 
   /* SHOWGIRL THEME */
   body.showgirl-theme {
-    --bg-color: #fff0e0; 
-    --board-bg: #fffbf0;
-    --nyt-black: #e65100; 
-    --highlight-blue: #00c897; 
-    --legal-move-gold: #ffe0b2; 
-    --dimmed-cell: #fff8ec;
-    --line-thin: #ffcc80;
-    --line-med: #ff9800;
-    --line-thick: #e65100;
-    --text-subtle: #bf360c;
-    --btn-hover: #ffe0b2;
-    
-    --glow-text: 0 0 5px rgba(255, 160, 0, 0.4);
-    --glow-box: 0 0 12px rgba(255, 160, 0, 0.3);
-
-    --chat-bg-x: #c8ffe8; 
-    --chat-bg-o: #ffe0b2; 
-    --chat-text: #e65100;
+    --bg-color: #fff0e0; --board-bg: #fffbf0; --nyt-black: #e65100; 
+    --highlight-blue: #00c897; --legal-move-gold: #ffe0b2; --dimmed-cell: #fff8ec;
+    --line-thin: #ffcc80; --line-med: #ff9800; --line-thick: #e65100; --text-subtle: #bf360c; --btn-hover: #ffe0b2;
+    --glow-text: 0 0 5px rgba(255, 160, 0, 0.4); --glow-box: 0 0 12px rgba(255, 160, 0, 0.3);
+    --chat-bg-x: #c8ffe8; --chat-bg-o: #ffe0b2; --chat-text: #e65100;
   }
-  
-  body.showgirl-theme #board,
-  body.showgirl-theme .screen,
-  body.showgirl-theme #sidebar,
-  body.showgirl-theme #chat-sidebar {
+  body.showgirl-theme #board, body.showgirl-theme .screen, body.showgirl-theme #sidebar, body.showgirl-theme #chat-sidebar {
       background: var(--board-bg); 
   }
 
   /* NEWSPAPER THEME */
   body.newspaper-theme {
-    --bg-color: #f4f1ea; 
-    --board-bg: #ffffff;
-    --nyt-black: #111111; 
-    --highlight-blue: #888;
-    --legal-move-gold: #dcdcdc; 
-    --dimmed-cell: #f4f1ea;
-    --line-thin: #ccc;
-    --line-med: #666;
-    --line-thick: #000;
-    --text-subtle: #444;
-    --btn-hover: #e0e0e0;
-    
-    --chat-bg-x: #e5e5e5;
-    --chat-bg-o: #d4d4d4;
-    --chat-text: #000;
-
+    --bg-color: #f4f1ea; --board-bg: #ffffff; --nyt-black: #111111; 
+    --highlight-blue: #888; --legal-move-gold: #dcdcdc; --dimmed-cell: #f4f1ea;
+    --line-thin: #ccc; --line-med: #666; --line-thick: #000; --text-subtle: #444; --btn-hover: #e0e0e0;
+    --chat-bg-x: #e5e5e5; --chat-bg-o: #d4d4d4; --chat-text: #000;
     font-family: 'Playfair Display', serif; 
   }
   body.newspaper-theme button { font-family: 'Playfair Display', serif; }
 
   /* RAINBOW THEME */
   body.rainbow-theme {
-    background: linear-gradient(
-      -45deg, 
-      #ff5e6c, #ff9f43, #feca57, #2ed573, #54a0ff, #a55eea
-    );
-    background-size: 400% 400%;
-    animation: rainbowBG 30s ease infinite;
-
-    --board-bg: rgba(255, 255, 255, 0.94); 
-    --nyt-black: #555; 
-    --highlight-blue: #a1c4fd;
-    --legal-move-gold: #fff9c4; 
-    --dimmed-cell: rgba(255, 255, 255, 0.5);
-    --line-thin: #e0e0e0; 
-    --line-med: #bbb; 
-    --line-thick: #555; 
-    --text-subtle: #777;
-    --btn-hover: #f0f0f0;
-    
-    --glow-text: none;
-    --glow-box: 0 10px 25px rgba(186, 225, 255, 0.4); 
-
+    background: linear-gradient(-45deg, #ff5e6c, #ff9f43, #feca57, #2ed573, #54a0ff, #a55eea);
+    background-size: 400% 400%; animation: rainbowBG 30s ease infinite;
+    --board-bg: rgba(255, 255, 255, 0.94); --nyt-black: #555; 
+    --highlight-blue: #a1c4fd; --legal-move-gold: #fff9c4; --dimmed-cell: rgba(255, 255, 255, 0.5);
+    --line-thin: #e0e0e0; --line-med: #bbb; --line-thick: #555; --text-subtle: #777; --btn-hover: #f0f0f0;
+    --glow-text: none; --glow-box: 0 10px 25px rgba(186, 225, 255, 0.4); 
     --gradient-btn: linear-gradient(to right, #ff5e6c, #feca57, #2ed573, #54a0ff);
-
-    --chat-bg-x: #ffd1d6; 
-    --chat-bg-o: #d1e8ff; 
-    --chat-text: #444;
+    --chat-bg-x: #ffd1d6; --chat-bg-o: #d1e8ff; --chat-text: #444;
   }
-
-  @keyframes rainbowBG {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
+  @keyframes rainbowBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
   body {
-    margin: 0;
-    height: 100vh;
-    background: var(--bg-color);
-    font-family: var(--font-ui); 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--nyt-black);
+    margin: 0; height: 100vh; background: var(--bg-color); font-family: var(--font-ui); 
+    display: flex; justify-content: center; align-items: center; color: var(--nyt-black);
     overflow: hidden; 
-    transition: background 0.3s, color 0.3s;
+    /* Changed to background-color to fix the rainbow gradient snap glitch */
+    transition: background-color 0.3s, color 0.3s;
   }
 
-  /* ---------------- BUTTONS ---------------- */
+  /* BUTTONS */
   .pill-btn {
-    background: var(--nyt-black); 
-    color: var(--bg-color);
-    padding: 16px 40px;
-    border: none;
-    border-radius: 40px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: var(--font-ui);
-    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
-    min-width: 200px;
-    box-shadow: var(--glow-box);
-    position: relative; z-index: 1;
+    background: var(--nyt-black); color: var(--bg-color); padding: 16px 40px;
+    border: none; border-radius: 40px; font-size: 1rem; font-weight: 600; cursor: pointer;
+    font-family: var(--font-ui); transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+    min-width: 200px; box-shadow: var(--glow-box); position: relative; z-index: 1;
   }
   .pill-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
   
-  body.rainbow-theme .pill-btn {
-    background: var(--gradient-btn);
-    color: #fff;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-  }
-  
-  body.newspaper-theme .pill-btn {
-    background: #000;
-    color: #fff;
-    border: 1px solid #000;
-    box-shadow: 4px 4px 0px rgba(0,0,0,0.2); 
-  }
-  body.newspaper-theme .pill-btn:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 6px 6px 0px rgba(0,0,0,0.25);
-  }
+  body.rainbow-theme .pill-btn { background: var(--gradient-btn); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.2); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+  body.newspaper-theme .pill-btn { background: #000; color: #fff; border: 1px solid #000; box-shadow: 4px 4px 0px rgba(0,0,0,0.2); }
+  body.newspaper-theme .pill-btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0px rgba(0,0,0,0.25); }
 
-  .secondary-btn {
-    background: transparent;
-    color: var(--nyt-black);
-    border: 2px solid var(--line-med);
-    box-shadow: none; 
-  }
+  .secondary-btn { background: transparent; color: var(--nyt-black); border: 2px solid var(--line-med); box-shadow: none; }
   .secondary-btn:hover { background: var(--btn-hover); transform: translateY(-2px); border-color: var(--nyt-black); }
   body.rainbow-theme .secondary-btn:hover { background: rgba(255,255,255,0.7); }
 
   .action-btn {
-    width: 100%;
-    padding: 10px;
-    margin-top: 8px;
-    border: 1px solid var(--line-med);
-    background: var(--board-bg);
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--nyt-black);
-    transition: all 0.2s;
-    font-family: var(--font-ui);
+    width: 100%; padding: 10px; margin-top: 8px; border: 1px solid var(--line-med);
+    background: var(--board-bg); border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+    font-weight: 600; color: var(--nyt-black); transition: all 0.2s; font-family: var(--font-ui);
   }
   .action-btn:hover { background: var(--btn-hover); border-color: var(--nyt-black); }
   .danger-btn:hover { background: #500; color: white; border-color: #d93a3a; }
 
-  /* ---------------- SCREENS ---------------- */
-  .screen {
-    position: absolute; inset: 0;
-    background: var(--bg-color);
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    z-index: 100; transition: opacity 0.4s ease;
-  }
+  /* SCREENS */
+  .screen { position: absolute; inset: 0; background: var(--bg-color); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; transition: opacity 0.4s ease; }
   body.rainbow-theme .screen { background: transparent; }
   .hidden { opacity: 0; pointer-events: none; z-index: -1; }
 
@@ -263,22 +141,17 @@
   }
   .mode-options { display: flex; flex-direction: column; gap: 15px; align-items: center; }
 
-  /* ---------------- SETTINGS & THEMES ---------------- */
+  /* SETTINGS */
   .settings-group { margin-bottom: 30px; text-align: center; }
   .settings-label { font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; color: var(--text-subtle); margin-bottom: 15px; display: block; text-shadow: var(--glow-text); }
   .option-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 10px; }
 
-  .select-btn {
-    background: var(--board-bg); border: 1px solid var(--line-med); color: var(--nyt-black);
-    padding: 12px 24px; border-radius: 8px; cursor: pointer; font-family: var(--font-ui);
-    font-weight: 600; transition: all 0.2s; min-width: 80px;
-  }
+  .select-btn { background: var(--board-bg); border: 1px solid var(--line-med); color: var(--nyt-black); padding: 12px 24px; border-radius: 8px; cursor: pointer; font-family: var(--font-ui); font-weight: 600; transition: all 0.2s; min-width: 80px; }
   .select-btn:hover { border-color: var(--nyt-black); }
   .select-btn.selected { background: var(--nyt-black); color: var(--bg-color); border-color: var(--nyt-black); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
   
   #btn-side-x.selected { background: #d93a3a; border-color: #d93a3a; color: white; }
   #btn-side-o.selected { background: #3a7bd9; border-color: #3a7bd9; color: white; }
-  
   body.showgirl-theme #btn-side-x.selected { background: #00c897; border-color: #00c897; } 
   body.showgirl-theme #btn-side-o.selected { background: #ff9100; border-color: #ff9100; }
   body.rainbow-theme .select-btn.selected { background: var(--gradient-btn); color: #fff; border: none; }
@@ -286,55 +159,33 @@
   body.rainbow-theme #btn-side-o.selected { background: #3a7bd9; color: white; }
   body.newspaper-theme .select-btn.selected { background: #000; color: #fff; box-shadow: 3px 3px 0 rgba(0,0,0,0.3); }
 
-  /* ---------------- INPUTS ---------------- */
-  input[type="text"] {
-    padding: 12px 20px;
-    font-size: 1rem;
-    border: 1px solid var(--line-med);
-    border-radius: 8px;
-    background: var(--board-bg);
-    color: var(--nyt-black);
-    font-family: var(--font-ui);
-    outline: none;
-    transition: border-color 0.2s;
-  }
+  input[type="text"] { padding: 12px 20px; font-size: 1rem; border: 1px solid var(--line-med); border-radius: 8px; background: var(--board-bg); color: var(--nyt-black); font-family: var(--font-ui); outline: none; transition: border-color 0.2s; }
   input[type="text"]:focus { border-color: var(--nyt-black); }
 
-  /* ---------------- MODALS ---------------- */
-  .modal-overlay {
-    position: absolute; inset: 0;
-    background: rgba(255,255,255,0.9); backdrop-filter: blur(5px);
-    z-index: 2000; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    opacity: 0; pointer-events: none; transition: opacity 0.3s;
-  }
+  /* MODALS */
+  .modal-overlay { position: absolute; inset: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(5px); z-index: 2000; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
   body.dark-theme .modal-overlay, body.stranger-theme .modal-overlay { background: rgba(0,0,0,0.9); }
   body.showgirl-theme .modal-overlay { background: rgba(255, 243, 224, 0.95); }
   body.rainbow-theme .modal-overlay { background: rgba(255, 255, 255, 0.85); }
   body.newspaper-theme .modal-overlay { background: rgba(244, 241, 234, 0.95); }
   .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
-  /* PAUSE OVERLAY: SPECIFIC TO BOARD NOW */
-  .board-overlay {
-    position: absolute; inset: 0; 
-    background: rgba(255,255,255,0.8); backdrop-filter: blur(3px);
-    z-index: 1000; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    opacity: 0; pointer-events: none; transition: opacity 0.3s;
-  }
+  .board-overlay { position: absolute; inset: 0; background: rgba(255,255,255,0.8); backdrop-filter: blur(3px); z-index: 1000; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
   .board-overlay.active { opacity: 1; pointer-events: auto; }
-  
   body.dark-theme .board-overlay { background: rgba(0,0,0,0.8); }
   body.stranger-theme .board-overlay { background: rgba(0,0,0,0.85); }
 
   #win-title { font-family: var(--font-title); font-size: 6rem; font-weight: 900; margin-bottom: 20px; text-shadow: var(--glow-text); }
-  
   .big-pause-icon { width: 80px; height: 80px; display: flex; justify-content: center; align-items: center; margin-bottom: 10px; color: var(--nyt-black); filter: drop-shadow(var(--glow-text)); }
   .big-pause-icon::after { content: ''; display: block; width: 15px; height: 50px; background-color: currentColor; box-shadow: 25px 0 0 0 currentColor; transform: translateX(-12px); }
   #paused-time { font-family: var(--font-ui); font-size: 2.5rem; font-weight: 600; margin-top: 10px; font-variant-numeric: tabular-nums; color: var(--nyt-black); text-shadow: var(--glow-text); }
 
   /* ---------------- GAME LAYOUT (Flexbox Centering) ---------------- */
   #game-wrapper { 
-    display: flex; justify-content: center; align-items: center; gap: 50px; 
+    display: none; /* Initially hidden to prevent flashing through menus */
+    justify-content: center; align-items: center; gap: 50px; 
     width: 100%; height: 100vh; box-sizing: border-box;
+    opacity: 0; transition: opacity 0.6s ease;
   }
   
   #board-container { position: relative; width: 85vmin; height: 85vmin; max-width: 700px; max-height: 700px; flex-shrink: 0; }
@@ -373,7 +224,6 @@
   body.stranger-theme .won-middle-grid, body.stranger-theme .won-big-grid { background: rgba(0, 0, 0, 0.6); }
   body.showgirl-theme .won-middle-grid, body.showgirl-theme .won-big-grid { background: rgba(255, 243, 224, 0.6); }
   body.rainbow-theme .won-middle-grid, body.rainbow-theme .won-big-grid { background: rgba(255, 255, 255, 0.5); }
-  /* NEWSPAPER FIX: NO BORDER */
   body.newspaper-theme .won-middle-grid { background: rgba(255, 255, 255, 0.8); border: none; }
   body.newspaper-theme .won-big-grid { background: rgba(255, 255, 255, 0.9); border: none; }
 
@@ -382,7 +232,6 @@
   body.showgirl-theme .winner-X { color: #00c897; } body.showgirl-theme .winner-O { color: #ff9100; }
   body.newspaper-theme .winner-X { color: #000; text-shadow: none; } body.newspaper-theme .winner-O { color: #000; text-shadow: none; }
   body.rainbow-theme .winner-X { color: #d93a3a; text-shadow: 0 0 5px white; } body.rainbow-theme .winner-O { color: #3a7bd9; text-shadow: 0 0 5px white; }
-
   @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(0.9); opacity: 1; } }
 
   /* SIDEBARS */
@@ -403,6 +252,7 @@
   #big-mark { font-family: var(--font-title); font-size: 5rem; line-height: 1; font-weight: 900; text-shadow: var(--glow-text); }
   .turn-x #big-mark { color: #d93a3a; } .turn-o #big-mark { color: #3a7bd9; }
   
+  /* Theme overrides for Big Mark */
   body.stranger-theme .turn-x #big-mark { color: #ff0000; } body.stranger-theme .turn-o #big-mark { color: #fff; }
   body.showgirl-theme .turn-x #big-mark { color: #00c897; } body.showgirl-theme .turn-o #big-mark { color: #ff9100; }
   body.newspaper-theme .turn-x #big-mark { color: #000; } body.newspaper-theme .turn-o #big-mark { color: #000; }
@@ -458,7 +308,7 @@
   .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 350px; margin-bottom: 20px; }
 
   /* ========================================================
-     MOBILE RESPONSIVENESS (Optimized)
+     MOBILE RESPONSIVENESS
      ======================================================== */
   @media screen and (max-width: 950px) {
       body {
@@ -466,7 +316,7 @@
       }
       #game-wrapper {
           display: flex; flex-direction: column; align-items: center;
-          gap: 10px; padding-top: 50px; /* Clear status bar */
+          gap: 10px; padding-top: 50px; 
           height: auto; overflow: visible; width: 100%;
           justify-content: flex-start;
       }
@@ -522,6 +372,8 @@
       #title { font-size: 3rem; text-align: center; width: 100%; margin-top: 15px;}
       #title sup { font-size: 1.2rem; top: -1.2rem; }
       .modal-overlay h2 { font-size: 2rem; }
+      
+      #connecting-modal h2 { font-size: 1.8rem; }
       .screen { position: fixed; }
   }
 </style>
@@ -719,6 +571,26 @@
 </div>
 
 <script>
+  // ---------------------------------------------------------
+  // ⚠️ FIREBASE CONFIGURATION ⚠️
+  // ---------------------------------------------------------
+  const firebaseConfig = {
+    apiKey: "AIzaSyBKty9YXLQrs7_7tcZTqgePFiR7eQE2Iq0",
+    authDomain: "tic-tac-toe-3-2a296.firebaseapp.com",
+    databaseURL: "https://tic-tac-toe-3-2a296-default-rtdb.firebaseio.com",
+    projectId: "tic-tac-toe-3-2a296",
+    storageBucket: "tic-tac-toe-3-2a296.firebasestorage.app",
+    messagingSenderId: "624387759308",
+    appId: "1:624387759308:web:0f347f39003cdfc4d27669"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const database = firebase.database();
+
+  let gameRef = null;
+  let actionsRef = null;
+</script>
+<script>
 /* --- DOM ELEMENTS --- */
 const startScreen = document.getElementById("start-screen");
 const modeScreen = document.getElementById("mode-screen");
@@ -769,7 +641,6 @@ const activityLog = document.getElementById("activity-log");
 const timerDisplay = document.getElementById("timer-display");
 const pausedTimeDisplay = document.getElementById("paused-time");
 
-/* Friend Screen Elements */
 const localFriendBtnElem = document.getElementById("local-friend-btn");
 const onlineFriendBtnElem = document.getElementById("online-friend-btn");
 const friendBackBtn = document.getElementById("friend-back-btn");
@@ -778,7 +649,6 @@ const inviteLinkInput = document.getElementById("invite-link");
 const copyLinkBtn = document.getElementById("copy-link-btn");
 const connectionStatus = document.getElementById("connection-status");
 
-/* Name & Side Elements */
 const playerNameInput = document.getElementById("player-name-input");
 const confirmNameBtn = document.getElementById("confirm-name-btn");
 const nameBackBtn = document.getElementById("name-back-btn");
@@ -786,11 +656,9 @@ const hostPickX = document.getElementById("host-pick-x");
 const hostPickO = document.getElementById("host-pick-o");
 const sideBackBtn = document.getElementById("side-back-btn");
 
-/* Disconnect Elements */
 const disconnectNewBtn = document.getElementById("disconnect-new-btn");
 const disconnectMenuBtn = document.getElementById("disconnect-menu-btn");
 
-/* Chat Elements */
 const chatSidebar = document.getElementById("chat-sidebar");
 const chatMessagesArea = document.getElementById("chat-messages-area");
 const chatInput = document.getElementById("chat-input");
@@ -817,9 +685,7 @@ let pendingConfirmAction = null;
 
 /* NETWORKING STATE */
 let isOnline = false;
-let peer = null;
-let conn = null;
-let myNetworkSide = null; // 'X' or 'O' if online
+let myNetworkSide = null; 
 let myName = "Player 1";
 let opponentName = "Player 2";
 let isHost = false; 
@@ -827,12 +693,8 @@ let isHost = false;
 const SAVE_KEY = 'tictactoe3_save';
 
 const THEME_NAMES = {
-  'light': 'Light Mode',
-  'dark': 'Dark Mode',
-  'newspaper': 'Newspaper',
-  'stranger': 'Stranger Things',
-  'showgirl': 'The Life of a Showgirl',
-  'rainbow': 'Rainbow'
+  'light': 'Light Mode', 'dark': 'Dark Mode', 'newspaper': 'Newspaper',
+  'stranger': 'Stranger Things', 'showgirl': 'The Life of a Showgirl', 'rainbow': 'Rainbow'
 };
 
 /* --- SOUND ENGINE --- */
@@ -841,81 +703,59 @@ const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 function playSound(type) {
   if (isMuted) return;
   if (audioCtx.state === 'suspended') audioCtx.resume();
-
   const oscillator = audioCtx.createOscillator();
   const gainNode = audioCtx.createGain();
-
   oscillator.connect(gainNode);
   gainNode.connect(audioCtx.destination);
-
   if (type === 'X') {
     oscillator.type = 'sine';
     oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
     oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.15);
     gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
     gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-    oscillator.start();
-    oscillator.stop(audioCtx.currentTime + 0.15);
+    oscillator.start(); oscillator.stop(audioCtx.currentTime + 0.15);
   } else {
     oscillator.type = 'sine';
     oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
     oscillator.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.1);
     gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
     gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-    oscillator.start();
-    oscillator.stop(audioCtx.currentTime + 0.1);
+    oscillator.start(); oscillator.stop(audioCtx.currentTime + 0.1);
   }
 }
 
 function playButtonSound() {
   if (isMuted) return;
   if (audioCtx.state === 'suspended') audioCtx.resume();
-  
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
-  
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(330, audioCtx.currentTime); 
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.type = 'sine'; osc.frequency.setValueAtTime(330, audioCtx.currentTime); 
   gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
   gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
-  
-  osc.start();
-  osc.stop(audioCtx.currentTime + 0.1);
+  osc.start(); osc.stop(audioCtx.currentTime + 0.1);
 }
 
 function playWinHum() {
   if (isMuted) return;
   if (audioCtx.state === 'suspended') audioCtx.resume();
-
   const frequencies = [523.25, 659.25, 783.99]; 
   frequencies.forEach(freq => {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.value = freq;
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    
+    osc.type = 'sine'; osc.frequency.value = freq;
+    osc.connect(gain); gain.connect(audioCtx.destination);
     const now = audioCtx.currentTime;
     gain.gain.setValueAtTime(0, now);
     gain.gain.linearRampToValueAtTime(0.05, now + 0.1); 
     gain.gain.exponentialRampToValueAtTime(0.001, now + 1.5); 
-    
-    osc.start(now);
-    osc.stop(now + 1.5);
+    osc.start(now); osc.stop(now + 1.5);
   });
 }
 
 soundBtn.addEventListener("click", () => {
   isMuted = !isMuted;
-  if (isMuted) {
-    soundBtn.textContent = "🔇";
-  } else {
-    soundBtn.textContent = "🔊";
-  }
+  soundBtn.textContent = isMuted ? "🔇" : "🔊";
   saveGame(); 
 });
 
@@ -934,29 +774,22 @@ closeThemeModalBtn.addEventListener("click", () => {
 });
 
 document.querySelectorAll('button').forEach(btn => {
-  if(btn.id !== 'sound-btn') {
-    btn.addEventListener('click', playButtonSound);
-  }
+  if(btn.id !== 'sound-btn') btn.addEventListener('click', playButtonSound);
 });
 
 /* --- INIT --- */
 window.addEventListener('load', () => {
-  // Check for invite link
   const urlParams = new URLSearchParams(window.location.search);
   const gameId = urlParams.get('game');
 
   if (gameId) {
-    // JOIN AS GUEST
     startScreen.classList.add("hidden");
     isHost = false;
     nameInputScreen.classList.remove("hidden");
     window.targetGameId = gameId;
   } else {
-    // Normal load
     const savedData = localStorage.getItem(SAVE_KEY);
-    if (savedData) {
-      loadGameState(JSON.parse(savedData));
-    }
+    if (savedData) loadGameState(JSON.parse(savedData));
   }
 });
 
@@ -967,12 +800,10 @@ confirmNameBtn.addEventListener("click", () => {
     myName = inputName;
     nameInputScreen.classList.add("hidden");
     if (isHost) {
-      // Go to Side Select
       sideSelectScreen.classList.remove("hidden");
     } else {
-      // Connect as Guest
-      connectingModal.classList.remove("hidden"); // Show loading
-      initializePeer(window.targetGameId);
+      connectingModal.classList.remove("hidden"); 
+      initializeGuest(window.targetGameId);
     }
   } else {
     alert("Please enter a name.");
@@ -993,14 +824,14 @@ hostPickX.addEventListener("click", () => {
   playerSide = 'X';
   sideSelectScreen.classList.add("hidden");
   onlineLobbyScreen.classList.remove("hidden");
-  initializePeer();
+  initializeHost();
 });
 
 hostPickO.addEventListener("click", () => {
   playerSide = 'O';
   sideSelectScreen.classList.add("hidden");
   onlineLobbyScreen.classList.remove("hidden");
-  initializePeer();
+  initializeHost();
 });
 
 sideBackBtn.addEventListener("click", () => {
@@ -1008,88 +839,120 @@ sideBackBtn.addEventListener("click", () => {
   nameInputScreen.classList.remove("hidden");
 });
 
-/* --- PEERJS LOGIC --- */
-function initializePeer(targetId = null) {
-  peer = new Peer({
-    serialization: 'json'
-  });
-  
-  peer.on('error', (err) => {
-    alert("Connection Error: Firewall may be blocking P2P.");
-    resetGame(true);
-  });
-  
-  peer.on('open', (id) => {
-    console.log('My peer ID is: ' + id);
-    if (!targetId) {
-      // HOST MODE
-      const link = `${window.location.origin}${window.location.pathname}?game=${id}`;
-      inviteLinkInput.value = link;
-      isOnline = true;
-      myNetworkSide = playerSide; // Set from Side Select
-      
-      peer.on('connection', (c) => {
-        setupConnection(c);
-        
-        c.on('open', () => {
-          connectionStatus.textContent = "Friend Connected! Sending Game Data...";
-          connectionStatus.style.color = "green";
-          // Send init data safely
-          c.send({ 
-             type: 'init', 
-             name: myName, 
-             hostSide: myNetworkSide,
-             theme: currentTheme
-          });
+/* --- FIREBASE NETWORKING LOGIC --- */
+function initializeHost() {
+    isOnline = true;
+    myNetworkSide = playerSide; 
+    const id = Math.random().toString(36).substring(2, 8); 
+    const link = `${window.location.origin}${window.location.pathname}?game=${id}`;
+    inviteLinkInput.value = link;
+
+    gameRef = database.ref('games/' + id);
+    
+    // Create the room
+    gameRef.set({
+        host: { name: myName, side: myNetworkSide, theme: currentTheme },
+        timestamp: firebase.database.ServerValue.TIMESTAMP
+    }).then(() => {
+        setupPresence();
+
+        // Wait for guest to join
+        gameRef.child('guest').on('value', (snapshot) => {
+            if (snapshot.exists()) {
+                const guestData = snapshot.val();
+                opponentName = guestData.name;
+                connectionStatus.textContent = "Friend Connected! Starting...";
+                connectionStatus.style.color = "green";
+                
+                setupActionListeners();
+
+                setTimeout(() => {
+                    onlineLobbyScreen.classList.add("hidden");
+                    launchGame();
+                    addChatMessage(`${opponentName} connected!`, 'system');
+                }, 1000);
+                
+                // Stop listening for joins once connected
+                gameRef.child('guest').off();
+            }
         });
-      });
-    } else {
-      // GUEST MODE
-      isOnline = true;
-      const c = peer.connect(targetId, { serialization: 'json' });
-      setupConnection(c);
-    }
-  });
+    }).catch(err => {
+        alert("Firebase connection error. Please check your internet.");
+        resetGame(true);
+    });
 }
 
-function setupConnection(c) {
-  conn = c;
-  
-  conn.on('data', (data) => {
-    handleNetworkData(data);
-  });
-  
-  conn.on('close', () => {
-    isOnline = false;
-    disconnectModal.classList.add("active");
-  });
+function initializeGuest(id) {
+    isOnline = true;
+    gameRef = database.ref('games/' + id);
+    
+    gameRef.once('value').then((snapshot) => {
+        if (snapshot.exists()) {
+            const data = snapshot.val();
+            const hostData = data.host;
+            
+            opponentName = hostData.name;
+            setTheme(hostData.theme, false);
+            myNetworkSide = (hostData.side === 'X') ? 'O' : 'X';
+            playerSide = myNetworkSide;
+
+            // Announce presence to Host
+            gameRef.child('guest').set({ name: myName }).then(() => {
+                setupPresence();
+                setupActionListeners();
+
+                connectingModal.classList.add("hidden");
+                modeScreen.classList.add("hidden"); 
+                launchGame();
+                addChatMessage(`Connected to ${opponentName}`, 'system');
+            });
+        } else {
+            connectingModal.classList.add("hidden");
+            alert("Game not found or has expired.");
+            resetGame(true);
+        }
+    }).catch(error => {
+        connectingModal.classList.add("hidden");
+        alert("Failed to connect to game server: " + error.message);
+        resetGame(true);
+    });
+}
+
+function setupPresence() {
+    const myPresenceRef = gameRef.child('presence/' + myName);
+    myPresenceRef.set(true);
+    myPresenceRef.onDisconnect().remove();
+
+    gameRef.child('presence').on('child_removed', (snapshot) => {
+        if (snapshot.key === opponentName && isOnline) {
+            isOnline = false;
+            disconnectModal.classList.add("active");
+        }
+    });
+}
+
+function setupActionListeners() {
+    actionsRef = gameRef.child('actions');
+    actionsRef.on('child_added', (snapshot) => {
+        const data = snapshot.val();
+        
+        // ONLY execute if the action was sent by the OPPONENT
+        if (data.sender !== myName) {
+            handleNetworkData(data);
+        }
+    });
+}
+
+function sendData(data) {
+    if (isOnline && actionsRef) {
+        data.sender = myName; 
+        data.timestamp = firebase.database.ServerValue.TIMESTAMP;
+        actionsRef.push(data);
+    }
 }
 
 function handleNetworkData(data) {
-  if (data.type === 'init') {
-    // Guest receives init data
-    connectingModal.classList.add("hidden"); // Hide loading
-    opponentName = data.name;
-    setTheme(data.theme, false);
-    myNetworkSide = (data.hostSide === 'X') ? 'O' : 'X';
-    playerSide = myNetworkSide; 
-    
-    // Send my name back
-    sendData({ type: 'name', name: myName });
-    
-    // Start Game
-    modeScreen.classList.add("hidden"); 
-    launchGame();
-    addChatMessage(`Connected to ${opponentName}`, 'system');
-
-  } else if (data.type === 'name') {
-    // Host receives Guest name
-    opponentName = data.name;
-    onlineLobbyScreen.classList.add("hidden");
-    launchGame();
-    addChatMessage(`${opponentName} connected!`, 'system');
-
-  } else if (data.type === 'move') {
+  if (data.type === 'move') {
     const cell = cells.find(c => parseInt(c.dataset.row) === data.row && parseInt(c.dataset.col) === data.col);
     if (cell) executeMove(cell, data.row, data.col, false); 
   } else if (data.type === 'chat') {
@@ -1108,22 +971,16 @@ function handleNetworkData(data) {
   }
 }
 
-function sendData(data) {
-  if (isOnline && conn && conn.open) {
-    conn.send(data);
-  }
-}
-
 /* --- DISCONNECT HANDLING --- */
 disconnectNewBtn.addEventListener("click", () => {
   disconnectModal.classList.remove("active");
-  // Clean restart
-  if (peer) { peer.destroy(); peer = null; isOnline = false; }
-  gameWrapper.style.opacity = "0";
+  if (gameRef) { gameRef.off(); actionsRef.off(); gameRef = null; actionsRef = null;}
+  isOnline = false;
+  gameWrapper.style.display = "none";
   onlineLobbyScreen.classList.add("hidden"); 
   friendSelectScreen.classList.add("hidden");
   nameInputScreen.classList.remove("hidden");
-  isHost = true; // Assume wanting to host again
+  isHost = true; 
 });
 
 disconnectMenuBtn.addEventListener("click", () => {
@@ -1181,7 +1038,6 @@ friendModeBtn.addEventListener("click", () => {
   friendSelectScreen.classList.remove("hidden");
 });
 
-/* MULTIPLAYER SUBMENU */
 localFriendBtnElem.addEventListener("click", () => {
   isVsComputer = false;
   isOnline = false;
@@ -1203,17 +1059,16 @@ document.getElementById("friend-back-btn").addEventListener("click", () => {
 document.getElementById("lobby-back-btn").addEventListener("click", () => {
   onlineLobbyScreen.classList.add("hidden");
   modeScreen.classList.remove("hidden");
-  if (peer) { peer.destroy(); peer = null; isOnline = false; }
+  if (gameRef) { gameRef.off(); gameRef.remove(); gameRef = null; }
+  isOnline = false;
 });
 
 copyLinkBtn.addEventListener("click", () => {
-  // Use modern clipboard API if available, fallback to select/execCommand
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(inviteLinkInput.value).then(() => {
       copyLinkBtn.textContent = "Copied!";
       setTimeout(() => copyLinkBtn.textContent = "Copy", 2000);
     }).catch(err => {
-      // Fallback
       inviteLinkInput.select();
       document.execCommand("copy");
       copyLinkBtn.textContent = "Copied!";
@@ -1257,14 +1112,16 @@ startGameBtn.addEventListener("click", () => {
 });
 
 function launchGame() {
-  // Toggle Chat Sidebar based on Mode
   if (isOnline) {
     chatSidebar.classList.add("visible");
   } else {
     chatSidebar.classList.remove("visible");
   }
 
+  // Show the game wrapper before fading in
+  gameWrapper.style.display = window.innerWidth <= 950 ? "flex" : "flex"; 
   startTimer();
+  
   setTimeout(() => {
     gameWrapper.style.opacity = "1";
     if (isVsComputer && playerSide === "O") {
@@ -1272,7 +1129,7 @@ function launchGame() {
     }
     updateBoardVisuals(); 
     saveGame();
-  }, 200);
+  }, 50);
 }
 
 /* MODIFIED MENU & CLEAR LOGIC */
@@ -1304,7 +1161,7 @@ confirmYesBtn.addEventListener("click", () => {
   if (pendingConfirmAction === 'menu') {
     resetGame(true); 
   } else {
-    resetGame(false, true); // Propagate clear
+    resetGame(false, true); 
   }
 });
 
@@ -1314,7 +1171,6 @@ viewBoardBtn.addEventListener("click", () => {
   stopTimer();
 });
 
-/* PAUSE LOGIC: BIND BOTH BUTTONS */
 const togglePauseHandler = () => togglePause(false, true);
 pauseBtnDesktop.addEventListener("click", togglePauseHandler);
 pauseBtnMobile.addEventListener("click", togglePauseHandler);
@@ -1358,7 +1214,6 @@ function sendChatMessage() {
 
 function addChatMessage(text, type, senderName, side = null) {
   const div = document.createElement("div");
-  // If system, just 'chat-msg system'. If player, add 'mine'/'theirs' AND 'msg-x'/'msg-o'
   let sideClass = '';
   if (side === 'X') sideClass = 'msg-x';
   if (side === 'O') sideClass = 'msg-o';
@@ -1794,7 +1649,9 @@ function loadGameState(state) {
   }
 
   startScreen.classList.add("hidden");
-  gameWrapper.style.opacity = "1";
+  gameWrapper.style.display = "flex";
+  setTimeout(() => { gameWrapper.style.opacity = "1"; }, 50);
+  
   bigMark.textContent = turn;
   turnContainer.className = turn === "X" ? "turn-x" : "turn-o";
   updateTimerDisplay();
@@ -1834,7 +1691,7 @@ function resetGame(returnToMenu = false, propagate = false) {
   turnContainer.className = "turn-x";
   updateTimerDisplay();
 
-  if (propagate && isOnline) {
+  if (propagate && isOnline && gameRef && actionsRef) {
     sendData({ type: 'reset' });
   }
 
@@ -1845,10 +1702,21 @@ function resetGame(returnToMenu = false, propagate = false) {
     onlineLobbyScreen.classList.add("hidden");
     sideSelectScreen.classList.add("hidden");
     gameWrapper.style.opacity = "0";
-    if (peer) { peer.destroy(); peer = null; isOnline = false; }
+    
+    // Disconnect Firebase gracefully
+    if (gameRef) {
+        gameRef.child('presence/' + myName).remove();
+        gameRef.off();
+        if (actionsRef) actionsRef.off();
+        gameRef = null;
+        actionsRef = null;
+    }
+    isOnline = false;
+
     setTimeout(() => {
+      gameWrapper.style.display = "none";
       startScreen.classList.remove("hidden");
-    }, 200);
+    }, 600);
   } else {
     updateBoardVisuals();
     startTimer();
