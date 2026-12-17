@@ -2742,5 +2742,59 @@ function resetGame(returnToMenu = false, propagate = false) {
 }
 </script>
 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { 
+    getAuth, 
+    createUserWithEmailAndPassword, 
+    signInWithEmailAndPassword, 
+    onAuthStateChanged, 
+    signOut, 
+    EmailAuthProvider, 
+    reauthenticateWithCredential, 
+    updatePassword 
+  } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { 
+    getFirestore, 
+    collection, 
+    doc, 
+    setDoc, 
+    getDoc, 
+    getDocs, 
+    updateDoc, 
+    addDoc as _fsAddDoc, 
+    deleteDoc, 
+    onSnapshot, 
+    query, 
+    where, 
+    serverTimestamp, 
+    arrayRemove, 
+    arrayUnion, 
+    deleteField, 
+    orderBy, 
+    limit, 
+    startAfter, 
+    increment, 
+    runTransaction 
+  } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCXbThxOKS_-gu6IB6S2EtgkcvdAf5fNAw",
+    authDomain: "talkpage-5e2dd.firebaseapp.com",
+    projectId: "talkpage-5e2dd",
+    storageBucket: "talkpage-5e2dd.firebasestorage.app",
+    messagingSenderId: "602639277356",
+    appId: "1:602639277356:web:c17c4dfc0ceedef4aea089"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Attach auth and db to the window object so your other scripts can access them
+  window.auth = auth;
+  window.db = db;
+</script>
+  
 </body>
 </html>
