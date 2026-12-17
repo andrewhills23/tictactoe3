@@ -911,12 +911,8 @@
 
 <script>
 /* --- MULTIPLAYER CONFIG --- */
-// Fallback CDNs for PeerJS 1.5.5
-const PEERJS_CDNS = [
-  "https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js",
-  "https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js",
-  "https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"
-];
+// PeerJS is disabled: the Firebase relay at the bottom of this file provides window.Peer
+const PEERJS_CDNS = [];
 
 // Optional: If strict firewalls/NATs block PeerJS's default port-3478 TURN relay,
 // add port-443 TLS TURN credentials here (e.g. from Metered Open Relay).
@@ -1447,13 +1443,13 @@ function startHeartbeat() {
   lastHeardAt = Date.now();
   heartbeatTimer = setInterval(() => {
     if (!isOnline || !conn || !conn.open) return;
-    if (Date.now() - lastHeardAt > 25000) {
+    if (Date.now() - lastHeardAt > 50000) {
       cleanupPeer();
       showDisconnectModal("Disconnected.", "The connection timed out. Check your Wi-Fi or ask your friend to keep their tab open.");
       return;
     }
     sendData({ type: "ping", t: Date.now() });
-  }, 5000);
+  }, 15000);
 }
 
 document.addEventListener("visibilitychange", () => {
@@ -2794,6 +2790,134 @@ function resetGame(returnToMenu = false, propagate = false) {
   // Attach auth and db to the window object so your other scripts can access them
   window.auth = auth;
   window.db = db;
+
+  /* --- FIREBASE RELAY (stands in for PeerJS) --- */
+  class Emitter {
+    handlers = {};
+    on(name, fn) { (this.handlers[name] ||= []).push(fn); }
+    emit(name, arg) { (this.handlers[name] || []).forEach(fn => fn(arg)); }
+  }
+
+  let seq = 0;
+  function post(room, from, to, kind, data = null) {
+    return _fsAddDoc(collection(db, "ttt3rooms", room, "messages"),
+      { from, to, kind, data, n: Date.now() * 1000 + (seq++ % 1000) });
+  }
+
+  const fail = (peer, err) => peer.emit("error", {
+    type: "firebase",
+    message: "Firebase connection failed: " + (err.code || err.message)
+  });
+
+  class FireConn extends Emitter {
+    open = false;
+    constructor(peer, room, remote) {
+      super();
+      Object.assign(this, { owner: peer, room, remote });
+    }
+    send(data) {
+      if (!this.open) return;
+      post(this.room, this.owner.id, this.remote, "data", JSON.stringify(data))
+        .catch(e => fail(this.owner, e));
+    }
+    close() {
+      if (this.closed) return;
+      this.closed = true;
+      this.open = false;
+      post(this.room, this.owner.id, this.remote, "bye").catch(() => {});
+    }
+  }
+
+  class FirePeer extends Emitter {
+    conns = {};
+    destroyed = false;
+    disconnected = false;
+
+    constructor(id) {
+      super();
+      this.isHost = !!id;
+      this.id = id || "guest-" + Math.random().toString(36).slice(2, 10);
+      setTimeout(() => this.start().catch(e => fail(this, e)));
+      this.onHide = () => this.destroy();
+      window.addEventListener("pagehide", this.onHide);
+    }
+
+    async start() {
+      if (this.isHost) {
+        const ref = doc(db, "ttt3rooms", this.id);
+        if ((await getDoc(ref)).exists()) {
+          this.emit("error", { type: "unavailable-id" });
+          return;
+        }
+        await setDoc(ref, { created: serverTimestamp() });
+        this.listen(this.id);
+      }
+      if (!this.destroyed) this.emit("open", this.id);
+    }
+
+    listen(room) {
+      if (this.destroyed) return;
+      const q = query(collection(db, "ttt3rooms", room, "messages"),
+        where("to", "==", this.id));
+      this.unsubscribe = onSnapshot(q, snap => {
+        snap.docChanges()
+          .filter(c => c.type === "added")
+          .map(c => c.doc.data())
+          .sort((a, b) => a.n - b.n)
+          .forEach(m => this.receive(room, m));
+      }, e => fail(this, e));
+    }
+
+    receive(room, m) {
+      if (this.destroyed) return;
+      let c = this.conns[m.from];
+      if (m.kind === "hello" && this.isHost && !c) {
+        c = this.conns[m.from] = new FireConn(this, room, m.from);
+        this.emit("connection", c);
+        if (c.closed) return;
+        post(room, this.id, m.from, "accept").catch(e => fail(this, e));
+        c.open = true;
+        c.emit("open");
+      } else if (!c || c.closed) {
+        return;
+      } else if (m.kind === "accept") {
+        c.open = true;
+        c.emit("open");
+      } else if (m.kind === "data") {
+        c.emit("data", JSON.parse(m.data));
+      } else if (m.kind === "bye") {
+        c.open = false;
+        c.closed = true;
+        c.emit("close");
+      }
+    }
+
+    connect(room) {
+      const c = this.conns[room] = new FireConn(this, room, room);
+      (async () => {
+        if (!(await getDoc(doc(db, "ttt3rooms", room))).exists()) {
+          this.emit("error", { type: "peer-unavailable" });
+          return;
+        }
+        if (this.destroyed) return;
+        this.listen(room);
+        await post(room, this.id, room, "hello");
+      })().catch(e => fail(this, e));
+      return c;
+    }
+
+    reconnect() {}
+
+    destroy() {
+      if (this.destroyed) return;
+      Object.values(this.conns).forEach(c => c.close());
+      this.destroyed = true;
+      this.unsubscribe?.();
+      window.removeEventListener("pagehide", this.onHide);
+    }
+  }
+
+  window.Peer = FirePeer;
 </script>
   
 </body>
